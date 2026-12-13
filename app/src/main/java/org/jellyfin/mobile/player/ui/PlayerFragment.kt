@@ -17,6 +17,9 @@ import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
 import android.widget.ImageButton
 import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.Toolbar
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -27,6 +30,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
+import org.jellyfin.mobile.ui.utils.AppTheme
 import io.github.peerless2012.ass.media.AssHandler
 import io.github.peerless2012.ass.media.widget.AssSubtitleView
 import kotlinx.coroutines.Job
@@ -80,6 +84,9 @@ class PlayerFragment : Fragment(), BackPressInterceptor {
     lateinit var playerLockScreenHelper: PlayerLockScreenHelper
     lateinit var playerGestureHelper: PlayerGestureHelper
 
+    private var controlsVisible by mutableStateOf(true)
+    private var currentMediaItemName by mutableStateOf<String?>(null)
+
     private val currentVideoStream: MediaStream?
         get() = viewModel.mediaSourceOrNull?.selectedVideoStream
 
@@ -129,7 +136,9 @@ class PlayerFragment : Fragment(), BackPressInterceptor {
             }
 
             // Update title and player menus
-            toolbar.title = mediaSource.getName(requireContext())
+            val name = mediaSource.getName(requireContext())
+            toolbar.title = name
+            currentMediaItemName = name
             playerMenus?.onQueueItemChanged(mediaSource, viewModel.queueManager.hasNext())
         }
 
@@ -213,6 +222,19 @@ class PlayerFragment : Fragment(), BackPressInterceptor {
 
         // Disable controller animations
         playerView.setControllerAnimationEnabled(false)
+
+        playerView.setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { visibility ->
+            controlsVisible = visibility == View.VISIBLE
+        })
+
+        playerBinding.logoOverlayComposeView.setContent {
+            AppTheme {
+                PlayerLogoOverlay(
+                    itemName = currentMediaItemName,
+                    controlsVisible = controlsVisible
+                )
+            }
+        }
 
         if (appPreferences.exoPlayerDirectPlayAss) {
             playerView.subtitleView?.apply {

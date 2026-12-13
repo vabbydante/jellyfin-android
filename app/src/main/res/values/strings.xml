@@ -180,4 +180,27 @@
     <string name="download_location_not_set_description">To download media, please select a folder where the files should be stored.</string>
     <string name="download_location_inaccessible">Download location inaccessible</string>
     <string name="download_location_inaccessible_description">The selected download location is no longer accessible. Please select a different folder to resume downloads.</string>
+
+    <!-- Logo settings -->
+    <string name="pref_playback_logo">Logo settings</string>
+    <string name="logo_enabled">Enable logo overlay</string>
+    <string name="logo_show_always">Always show</string>
+    <string name="logo_show_always_desc">If disabled, the logo hides automatically like player controls</string>
+    <string name="logo_custom_image_url">Custom image URL</string>
+    <string name="logo_position">Logo position</string>
+    <string name="logo_size">Logo size</string>
+    <string name="logo_color">Logo color</string>
+
+    <string name="logo_position_top_left">Top Left</string>
+    <string name="logo_position_top_right">Top Right</string>
+    <string name="logo_position_bottom_left">Bottom Left</string>
+    <string name="logo_position_bottom_right">Bottom Right</string>
+
+    <string name="logo_size_small">Small</string>
+    <string name="logo_size_medium">Medium</string>
+    <string name="logo_size_large">Large</string>
+
+    <string name="logo_color_original">Original</string>
+    <string name="logo_color_white">White</string>
+    <string name="logo_color_black">Black</string>
 </resources>

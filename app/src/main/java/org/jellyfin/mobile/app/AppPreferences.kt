@@ -7,6 +7,9 @@ import androidx.core.content.edit
 import org.jellyfin.mobile.downloads.DownloadMethod
 import org.jellyfin.mobile.player.mediasegments.MediaSegmentAction
 import org.jellyfin.mobile.player.mediasegments.toMediaSegmentActionsString
+import org.jellyfin.mobile.preferences.constant.LogoColor
+import org.jellyfin.mobile.preferences.constant.LogoPosition
+import org.jellyfin.mobile.preferences.constant.LogoSize
 import org.jellyfin.mobile.settings.ExternalPlayerPackage
 import org.jellyfin.mobile.settings.VideoPlayerType
 import org.jellyfin.mobile.utils.Constants
@@ -132,4 +135,40 @@ class AppPreferences(context: Context) {
     var externalPlayerApp: String
         get() = sharedPreferences.getString(Constants.PREF_EXTERNAL_PLAYER_APP, ExternalPlayerPackage.SYSTEM_DEFAULT)!!
         set(value) = sharedPreferences.edit { putString(Constants.PREF_EXTERNAL_PLAYER_APP, value) }
+
+    var playbackLogoEnabled: Boolean
+        get() = sharedPreferences.getBoolean("playback_logo_enabled", false)
+        set(value) = sharedPreferences.edit { putBoolean("playback_logo_enabled", value) }
+
+    var playbackLogoPosition: LogoPosition
+        get() = try {
+            LogoPosition.valueOf(sharedPreferences.getString("playback_logo_position", LogoPosition.TOP_RIGHT.name)!!)
+        } catch (_: Exception) {
+            LogoPosition.TOP_RIGHT
+        }
+        set(value) = sharedPreferences.edit { putString("playback_logo_position", value.name) }
+
+    var playbackLogoSize: LogoSize
+        get() = try {
+            LogoSize.valueOf(sharedPreferences.getString("playback_logo_size", LogoSize.MEDIUM.name)!!)
+        } catch (_: Exception) {
+            LogoSize.MEDIUM
+        }
+        set(value) = sharedPreferences.edit { putString("playback_logo_size", value.name) }
+
+    var playbackLogoColor: LogoColor
+        get() = try {
+            LogoColor.valueOf(sharedPreferences.getString("playback_logo_color", LogoColor.ORIGINAL.name)!!)
+        } catch (_: Exception) {
+            LogoColor.ORIGINAL
+        }
+        set(value) = sharedPreferences.edit { putString("playback_logo_color", value.name) }
+
+    var playbackLogoShowAlways: Boolean
+        get() = sharedPreferences.getBoolean("playback_logo_show_always", true)
+        set(value) = sharedPreferences.edit { putBoolean("playback_logo_show_always", value) }
+
+    var playbackLogoCustomImageUrl: String
+        get() = sharedPreferences.getString("playback_logo_custom_image_url", "")!!
+        set(value) = sharedPreferences.edit { putString("playback_logo_custom_image_url", value) }
 }

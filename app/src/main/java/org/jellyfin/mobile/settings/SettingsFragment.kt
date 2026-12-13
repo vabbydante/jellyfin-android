@@ -7,8 +7,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+import androidx.activity.ComponentDialog
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
+import org.jellyfin.mobile.ui.screens.settings.SettingsPlaybackLogoScreen
+import org.jellyfin.mobile.ui.utils.AppTheme
 import de.Maxr1998.modernpreferences.Preference
 import de.Maxr1998.modernpreferences.PreferencesAdapter
 import de.Maxr1998.modernpreferences.helpers.categoryHeader
@@ -103,6 +107,13 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
         }
         categoryHeader(PREF_CATEGORY_VIDEO_PLAYER) {
             titleRes = R.string.pref_category_video_player
+        }
+        pref("pref_playback_logo") {
+            titleRes = R.string.pref_playback_logo
+            onClick {
+                showPlaybackLogoSettingsDialog()
+                true
+            }
         }
         val videoPlayerOptions = listOf(
             SelectionItem(VideoPlayerType.WEB_PLAYER, R.string.video_player_web, R.string.video_player_web_description),
@@ -288,6 +299,23 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
                 storageLocationPicker.launch(location?.uri ?: storageManager.defaultStorageLocation)
                 false
             }
+        }
+    }
+
+    private fun showPlaybackLogoSettingsDialog() {
+        ComponentDialog(requireContext()).apply {
+            setContentView(
+                ComposeView(requireContext()).apply {
+                    setContent {
+                        AppTheme {
+                            SettingsPlaybackLogoScreen(
+                                onBack = { dismiss() }
+                            )
+                        }
+                    }
+                }
+            )
+            show()
         }
     }
 
